@@ -1,75 +1,62 @@
-# React + TypeScript + Vite
+# HelpDesk Pro — Frontend Development Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Enterprise Helpdesk & Customer Support Management System frontend built with **React**, **TypeScript**, **Tailwind CSS**, **React Router**, and **Lucide React**.
 
-Currently, two official plugins are available:
+> **Scope rule:** UI components and layouts only. No backend API calls, auth/JWT logic, permission enforcement, SLA calculations, or business validation are implemented in components.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Phase Roadmap
 
-## React Compiler
+### Phase 1: Foundation (Current)
+- [x] Install `react-router-dom`, `lucide-react`, `tailwindcss`, `@tailwindcss/vite`
+- [x] Configure design system (`src/index.css`, `index.html`)
+- [x] Define shared TypeScript interfaces (`src/types/`)
+- [x] Build 21+ reusable UI components (`src/components/ui/`)
+- [x] Build `Sidebar` & `Header` (`src/components/layout/`)
+- [x] Build `CustomerLayout`, `AgentLayout`, `AdminLayout` (`src/layouts/`)
+- [x] Add development tracker READMEs
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Phase 2: Customer Portal (Next)
+- [ ] Login
+- [ ] Registration
+- [ ] Customer Dashboard
+- [ ] Create Ticket
+- [ ] My Tickets
+- [ ] Ticket Details
+- [ ] Help Center
+- [ ] Knowledge Article Details
+- [ ] Customer Profile
 
-## Expanding the ESLint configuration
+### Phase 3: Agent Workspace
+- [ ] Agent Dashboard
+- [ ] Ticket Inbox
+- [ ] Ticket Details and Conversation
+- [ ] Customer Directory
+- [ ] Customer Details
+- [ ] Teams and Agents
+- [ ] Knowledge Base Management
+- [ ] SLA Monitoring
+- [ ] Notifications
+- [ ] Reports and Analytics
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Phase 4: Administration Console
+- [ ] Admin Dashboard
+- [ ] User Management
+- [ ] Role Management
+- [ ] Team Configuration
+- [ ] Ticket Configuration
+- [ ] SLA Configuration
+- [ ] Workflow and Automation
+- [ ] Knowledge Base Administration
+- [ ] Notification Configuration
+- [ ] Integration Management
+- [ ] System Settings
+- [ ] Audit Logs
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Scripts
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev      # Start Vite dev server
+npm run build    # TypeScript check + production build
+npm run lint     # ESLint check
+npm run preview  # Preview production build
 ```
