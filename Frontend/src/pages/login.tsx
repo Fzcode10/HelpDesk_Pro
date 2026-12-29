@@ -1,87 +1,116 @@
-import { useState } from "react"
-import {UserRegistration} from "./signup"
+import { useState } from 'react';
+import { ArrowRight, Eye, EyeOff, LockKeyhole, UserRound } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AuthPageLayout } from '../components/layout';
+import { Button, Input } from '../components/ui';
+import { useLogin } from '../hooks/useLogin';
 
 export function Login() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const { login, error, isLoading } = useLogin();
 
-    const[username, setUsername] = useState<string>("");
-    const[password, setPassword] = useState<string>("");
-    const[isRegister, setIsRegister] = useState<boolean>(false);
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    await login({ email: username, password });
+  };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
+  const forgetPass = () => {
+    console.log('Forgot password clicked');
+  };
 
-        console.log(`Handle submit called with ${username} and ${password}`);
-    }
-
-
-    const forgetPass = () => {
-        console.log("Forget Passward clicked");
-    }
-
-    const newUser = (e: React.MouseEvent) => {
-        e.preventDefault();
-        setIsRegister(true);
-        console.log(`new User Click : ${isRegister}`);
-    }
-
-    const oldUser = (e: React.MouseEvent) => {
-        e.preventDefault();
-        setIsRegister(false);
-    }
-
-    return(
-       <>
-       <label htmlFor="">
-                    <h1>HelpDesk Pro</h1>
-                </label>
-
-       {
-        (isRegister) ? 
-            <div>
-                <UserRegistration/> 
-                <button onClick={oldUser}>Old User</button>
-            </div> :
+  return (
+    <AuthPageLayout
+      eyebrow="Welcome back"
+      title="Sign in to your account"
+      description="Enter your details to continue to your support portal."
+    >
+      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+        <Input
+          label="Username or email"
+          type="text"
+          name="username"
+          autoComplete="username"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+          placeholder="you@company.com"
+          leftIcon={<UserRound className="h-4 w-4" aria-hidden="true" />}
+          required
+        />
 
         <div>
-         <label htmlFor=""></label>
-        <form onSubmit={handleSubmit} className="">
-            <label htmlFor="">Username</label>
-            <input 
-            type="text" 
-            name="username" 
-            onChange={(e) => setUsername(e.target.value)} 
-            placeholder="Enter your username"
-            required
-            className="border-2 border-black-500 rounded m-4 p-4"
-            />
-
-            <label htmlFor="">Password</label>
-            <input
-            type="password"
+          <div className="mb-1.5 flex items-center justify-between gap-3">
+            <label
+              htmlFor="login-password"
+              className="text-sm font-medium text-slate-700"
+            >
+              Password
+            </label>
+            <button
+              type="button"
+              onClick={forgetPass}
+              className="text-xs font-medium text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            >
+              Forgot password?
+            </button>
+          </div>
+          <Input
+            id="login-password"
+            type={isPasswordVisible ? 'text' : 'password'}
             name="password"
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Enter your password"
+            leftIcon={<LockKeyhole className="h-4 w-4" aria-hidden="true" />}
+            rightIcon={
+              <button
+                type="button"
+                onClick={() => setIsPasswordVisible((visible) => !visible)}
+                aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+                className="rounded p-1 text-slate-400 transition-colors hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              >
+                {isPasswordVisible ? (
+                  <EyeOff className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            }
             required
-            className="border-2 border-black-500 rounded m-4 p-4"
-            />
-
-            <button 
-            type="submit"
-            className="border-2 border-black-500 rounded m-4 p-1"
-            >Submit</button>
-        </form>
-
-        <button 
-        onClick={forgetPass}
-        >Forget Password</button>
-
-        <div 
-        onClick={newUser}
-        className="border-2 block"
-        >New User</div>
-
+          />
         </div>
-       }
-       </>
-    )
+
+        {error && (
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {String(error)}
+          </div>
+        )}
+
+        <Button
+          type="submit"
+          size="lg"
+          fullWidth
+          isLoading={isLoading}
+          rightIcon={!isLoading && <ArrowRight className="h-4 w-4" />}
+        >
+          {isLoading ? 'Signing in...' : 'Sign in'}
+        </Button>
+      </form>
+
+      <p className="mt-7 text-center text-sm text-slate-500">
+        New to HelpDesk Pro?{' '}
+        <Link
+          to="/signup"
+          className="font-semibold text-indigo-600 transition-colors hover:text-indigo-700"
+        >
+          Create an account
+        </Link>
+      </p>
+    </AuthPageLayout>
+  );
 }

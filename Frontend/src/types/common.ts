@@ -49,3 +49,6 @@ export interface BreadcrumbItem {
   onClick?: () => void;
 }
 
+export interface tokenType {
+  token: string
+}
