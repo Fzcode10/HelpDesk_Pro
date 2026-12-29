@@ -12,6 +12,7 @@ export interface SidebarProps {
   onMobileClose: () => void;
   footer?: ReactNode;
   className?: string;
+  onItemClick?: (tab: string) => void;
 }
 
 export function Sidebar({
@@ -22,6 +23,7 @@ export function Sidebar({
   onMobileClose,
   footer,
   className,
+  onItemClick,
 }: SidebarProps) {
   const sidebarContent = (
     <div className="flex h-full flex-col bg-slate-900 text-slate-300">

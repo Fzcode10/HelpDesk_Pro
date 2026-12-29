@@ -1,9 +1,9 @@
 import {Route, Routes, Navigate} from 'react-router-dom'
 import { Login } from './pages/login'
 import { Signup } from './pages/signup'
-import { CustomerPage } from './pages/customerPage'
-import { AdminPage } from './pages/adminPage'
-import { AgentPage } from './pages/agentPage'
+import { CustomerPage } from './pages/customer/customerPage'
+import { AdminPage } from './pages/admin/adminPage'
+import { AgentPage } from './pages/agent/agentPage'
 
 function App() {
     

@@ -20,6 +20,7 @@ export interface CustomerLayoutProps {
   onProfileClick?: () => void;
   onLogoutClick?: () => void;
   navSections?: NavSection[];
+  onItemClick?: (tab: string) => void;
 }
 
 const defaultCustomerNavSections: NavSection[] = [
@@ -75,6 +76,7 @@ export function CustomerLayout({
   onProfileClick,
   onLogoutClick,
   navSections = defaultCustomerNavSections,
+  onItemClick,
 }: CustomerLayoutProps) {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { UserSummary } from "../types";
-import {useLogout} from "../hooks/useLogout";
-import {AdminLayout} from "../layouts/AdminLayout";
+import type { UserSummary } from "../../types";
+import {useLogout} from "../../hooks/useLogout";
+import {AdminLayout} from "../../layouts/AdminLayout";
 
 export const AdminPage = () => {
 

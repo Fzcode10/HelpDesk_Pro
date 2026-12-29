@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { UserSummary } from "../types";
-import { useLogout } from "../hooks/useLogout";
-import {AgentLayout} from "../layouts/AgentLayout";
+import type { UserSummary } from "../../types";
+import { useLogout } from "../../hooks/useLogout";
+import {AgentLayout} from "../../layouts/AgentLayout";
 
 export const AgentPage = () => {
 
