@@ -74,7 +74,10 @@ export function Sidebar({
                     <NavLink
                       to={item.to}
                       end={item.end}
-                      onClick={onMobileClose}
+                      onClick={() => {
+                        onItemClick?.(item.id);
+                        onMobileClose();
+                      }}
                       className={({ isActive }) =>
                         cn(
                           'flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',

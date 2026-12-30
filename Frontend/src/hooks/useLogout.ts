@@ -11,6 +11,7 @@ export const useLogout = () => {
         try{
             console.log("Logging out...");
             localStorage.removeItem("token");
+            localStorage.removeItem("email");
             setIsLoading(false);
             return;
         }catch(error){
