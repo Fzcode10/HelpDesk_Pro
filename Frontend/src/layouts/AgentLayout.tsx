@@ -1,97 +1,10 @@
-import type { ReactNode } from 'react';
 import { useState } from 'react';
-import {
-  BarChart3,
-  Bell,
-  BookOpen,
-  Clock,
-  Inbox,
-  LayoutDashboard,
-  Users,
-  UsersRound,
-} from 'lucide-react';
-import { Header } from '../components/layout/Header';
-import { Sidebar } from '../components/layout/Sidebar';
 import { DropdownMenu } from '../components/ui/DropdownMenu';
 import type { DropdownMenuItem } from '../components/ui/DropdownMenu';
-import type { AgentAvailabilityStatus, NavSection, UserSummary } from '../types';
+import type { AgentAvailabilityStatus } from '../types';
 import { cn } from '../utils/cn';
-
-export interface AgentLayoutProps {
-  children: ReactNode;
-  user?: UserSummary;
-  availability?: AgentAvailabilityStatus;
-  onAvailabilityChange?: (status: AgentAvailabilityStatus) => void;
-  unreadNotifications?: number;
-  pageTitle?: string;
-  onNotificationClick?: () => void;
-  onProfileClick?: () => void;
-  onSettingsClick?: () => void;
-  onLogoutClick?: () => void;
-  navSections?: NavSection[];
-}
-
-const defaultAgentNavSections: NavSection[] = [
-  {
-    title: 'Workspace',
-    items: [
-      {
-        id: 'dashboard',
-        label: 'Agent Dashboard',
-        to: '/agent/dashboard',
-        icon: LayoutDashboard,
-        end: true,
-      },
-      {
-        id: 'inbox',
-        label: 'Ticket Inbox',
-        to: '/agent/tickets',
-        icon: Inbox,
-      },
-      {
-        id: 'sla-monitoring',
-        label: 'SLA Monitoring',
-        to: '/agent/sla',
-        icon: Clock,
-      },
-      {
-        id: 'notifications',
-        label: 'Notifications',
-        to: '/agent/notifications',
-        icon: Bell,
-      },
-    ],
-  },
-  {
-    title: 'Directory & Knowledge',
-    items: [
-      {
-        id: 'customers',
-        label: 'Customer Directory',
-        to: '/agent/customers',
-        icon: Users,
-      },
-      {
-        id: 'teams',
-        label: 'Teams & Agents',
-        to: '/agent/teams',
-        icon: UsersRound,
-      },
-      {
-        id: 'knowledge-base',
-        label: 'Knowledge Base',
-        to: '/agent/knowledge-base',
-        icon: BookOpen,
-      },
-      {
-        id: 'reports',
-        label: 'Reports & Analytics',
-        to: '/agent/reports',
-        icon: BarChart3,
-      },
-    ],
-  },
-];
+import { agentNavigation } from '../navigation/agentNavigation';
+import { RoleLayout } from './RoleLayout';
 
 const availabilityConfig: Record<
   AgentAvailabilityStatus,
@@ -119,21 +32,9 @@ const availabilityConfig: Record<
   },
 };
 
-export function AgentLayout({
-  children,
-  user,
-  availability = 'online',
-  onAvailabilityChange,
-  unreadNotifications = 0,
-  pageTitle,
-  onNotificationClick,
-  onProfileClick,
-  onSettingsClick,
-  onLogoutClick,
-  navSections = defaultAgentNavSections,
-}: AgentLayoutProps) {
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-
+export function AgentLayout() {
+  const [availability, setAvailability] =
+    useState<AgentAvailabilityStatus>('online');
   const currentStatus = availabilityConfig[availability];
 
   const availabilityMenuItems: DropdownMenuItem[] = (
@@ -149,7 +50,7 @@ export function AgentLayout({
         )}
       />
     ),
-    onClick: () => onAvailabilityChange?.(status),
+    onClick: () => setAvailability(status),
   }));
 
   const availabilityControl = (
@@ -174,32 +75,12 @@ export function AgentLayout({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Sidebar
-        portalLabel="Agent Workspace"
-        sections={navSections}
-        isMobileOpen={isMobileSidebarOpen}
-        onMobileClose={() => setIsMobileSidebarOpen(false)}
-      />
-
-      <div className="flex min-h-screen flex-col lg:pl-64">
-        <Header
-          title={pageTitle}
-          user={user}
-          unreadNotifications={unreadNotifications}
-          onMenuToggle={() => setIsMobileSidebarOpen(true)}
-          onNotificationClick={onNotificationClick}
-          onProfileClick={onProfileClick}
-          onSettingsClick={onSettingsClick}
-          onLogoutClick={onLogoutClick}
-          rightContent={availabilityControl}
-        />
-
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto max-w-7xl">{children}</div>
-        </main>
-      </div>
-    </div>
+    <RoleLayout
+      portalLabel="Agent Workspace"
+      sections={agentNavigation}
+      notificationPath="/agent/notifications"
+      settingsPath="/agent/settings"
+      rightContent={availabilityControl}
+    />
   );
 }
-

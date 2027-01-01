@@ -26,9 +26,9 @@ export const useLogin = () => {
     email: string;
     password: string;
   }): Promise<LoginResponse | null> => {
-        setError(null);
-        setIsLoading(true);
-        
+    setError(null);
+    setIsLoading(true);
+
     try {
       const response = await axios.post<unknown>('/auth/login', {
         email,
@@ -45,11 +45,11 @@ export const useLogin = () => {
       return response.data;
     } catch {
       setError('Login failed please try again');
-            return null;
+      return null;
     } finally {
-            setIsLoading(false);
-        }
-    };
+      setIsLoading(false);
+    }
+  };
 
   return { login, error, isLoading };
 };

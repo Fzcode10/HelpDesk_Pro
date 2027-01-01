@@ -1,19 +1,36 @@
 import { useState } from 'react';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, UserRound } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AuthPageLayout } from '../components/layout';
 import { Button, Input } from '../components/ui';
 import { useLogin } from '../hooks/useLogin';
+import { fetchCurrentUser, getRoleHomePath } from '../services/auth';
 
 export function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [roleError, setRoleError] = useState<string | null>(null);
+  const [isResolvingRole, setIsResolvingRole] = useState(false);
   const { login, error, isLoading } = useLogin();
+  const navigate = useNavigate();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    await login({ email: username, password });
+    setRoleError(null);
+    const result = await login({ email: username, password });
+
+    if (result) {
+      setIsResolvingRole(true);
+      try {
+        const user = await fetchCurrentUser(result.token, username);
+        navigate(getRoleHomePath(user.role), { replace: true });
+      } catch {
+        setRoleError('Unable to load your account. Please try again.');
+      } finally {
+        setIsResolvingRole(false);
+      }
+    }
   };
 
   const forgetPass = () => {
@@ -82,12 +99,12 @@ export function Login() {
           />
         </div>
 
-        {error && (
+        {(error || roleError) && (
           <div
             role="alert"
             className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
           >
-            {String(error)}
+            {error ?? roleError}
           </div>
         )}
 
@@ -95,10 +112,14 @@ export function Login() {
           type="submit"
           size="lg"
           fullWidth
-          isLoading={isLoading}
-          rightIcon={!isLoading && <ArrowRight className="h-4 w-4" />}
+          isLoading={isLoading || isResolvingRole}
+          rightIcon={
+            !isLoading && !isResolvingRole && (
+              <ArrowRight className="h-4 w-4" />
+            )
+          }
         >
-          {isLoading ? 'Signing in...' : 'Sign in'}
+          {isLoading || isResolvingRole ? 'Signing in...' : 'Sign in'}
         </Button>
       </form>
 

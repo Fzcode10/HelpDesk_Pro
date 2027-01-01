@@ -1,28 +1,18 @@
-# Application Layouts — Tracker
+# Application Layouts
 
-Responsive enterprise layouts for the three HelpDesk Pro portals. Each layout uses shared `Sidebar` and `Header` components from `src/components/layout/`.
+The role layouts share the responsive `Header` and `Sidebar` through `RoleLayout`.
+Each layout supplies its own navigation from `src/navigation/` and renders nested
+pages with React Router's `Outlet`.
 
-## Checklist
+## Layouts
 
-- [x] `Sidebar` (`src/components/layout/Sidebar.tsx`) — responsive desktop rail + mobile drawer
-- [x] `Header` (`src/components/layout/Header.tsx`) — mobile menu toggle, notifications badge, profile dropdown
-- [x] `CustomerLayout` (`CustomerLayout.tsx`) — Customer Portal navigation & shell
-- [x] `AgentLayout` (`AgentLayout.tsx`) — Agent Workspace shell with availability indicator dropdown
-- [x] `AdminLayout` (`AdminLayout.tsx`) — Administration Console shell with grouped navigation
-- [x] Barrel export (`index.ts`)
+- `CustomerLayout` — Customer Portal and customer navigation
+- `AdminLayout` — Admin Console and grouped administration navigation
+- `AgentLayout` — Agent Workspace and the availability selector
+- `ManagerLayout` — Manager shell; manager screens are not configured yet
 
-## Callbacks to Implement (Backend Integration)
-
-| Layout | Callback | Purpose |
-| --- | --- | --- |
-| All | `onNotificationClick` | Navigate to notifications page or open notification popover |
-| All | `onProfileClick` | Navigate to current user's profile page |
-| All | `onLogoutClick` | Clear auth tokens/session and redirect to `/login` |
-| Agent, Admin | `onSettingsClick` | Navigate to settings page |
-| Agent | `onAvailabilityChange(status)` | Persist agent availability (`online` / `away` / `busy` / `offline`) via API |
-
-## Future Integration
-
-- Wrap layouts in route guards (`ProtectedRoute` / role-based checks) in your router configuration once authentication is wired.
-- Provide live `user` and `unreadNotifications` props from your auth/notification context or store.
+`ProtectedRoute` resolves the current user through `GET /api/user`, using the
+existing bearer token and the login email, and restricts each role route. Login
+stores the token and email; logout removes both. The `BrowserRouter` remains in
+`src/main.tsx`.
 
